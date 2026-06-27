@@ -1,0 +1,28 @@
+# Dependencies (committing these is an automatic-fail condition for the camp)
+node_modules/
+**/node_modules/
+.pnp
+.pnp.js
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+*.swp
