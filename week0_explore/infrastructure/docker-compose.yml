@@ -1,0 +1,47 @@
+# Week 0 starter stack.
+#
+# This is a minimal, swap-me-out scaffold so `docker compose up` works from
+# day one. Replace the `workspace` service (and add real services like the
+# mud_manager, a database, etc.) once the week 0 CHALLENGE.md is published.
+#
+# Usage:
+#   cd week0_explore/infrastructure
+#   docker compose up        # foreground, see logs
+#   docker compose up -d      # detached
+#   docker compose down       # stop + remove
+
+services:
+  workspace:
+    # Plain Linux shell to satisfy the "Linux environment" requirement on macOS.
+    # Swap this image for whatever runtime the challenge needs.
+    image: debian:bookworm-slim
+    container_name: ccc-week0-workspace
+    working_dir: /work
+    command: ["sleep", "infinity"]   # keep the container alive to exec into
+    volumes:
+      # Mount the week0 folder so the container sees your code live.
+      - ../:/work
+    environment:
+      - CAMP=claude-code-camp-2026-Q2
+    networks:
+      - camp
+
+  # Example placeholder for a backing service. Uncomment and adjust as needed.
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: ccc-week0-db
+  #   environment:
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - db_data:/var/lib/postgresql/data
+  #   networks:
+  #     - camp
+
+networks:
+  camp:
+    driver: bridge
+
+# volumes:
+#   db_data:
